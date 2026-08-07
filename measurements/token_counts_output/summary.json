@@ -1,0 +1,80 @@
+{
+  "tokenizer": "google/gemma-4-31B",
+  "results": [
+    {
+      "dataset": "xlam60k",
+      "repo": "Salesforce/xlam-function-calling-60k",
+      "status": "load failed: DatasetNotFoundError",
+      "licence": "CC-BY-NC-4.0 (gated) \u2014 NC conflicts with a released commercial model",
+      "lane": "agentic (single-turn FC)"
+    },
+    {
+      "dataset": "apigen_mt",
+      "repo": "Salesforce/APIGen-MT-5k",
+      "lane": "agentic (multi-step)",
+      "mode": "full",
+      "status": "ok",
+      "rows_counted": 5000,
+      "total_rows": 5000,
+      "bytes_counted": 114594069,
+      "words_counted": 15828796,
+      "tokens_counted": 33119893,
+      "mean_tokens_per_row": 6624.0,
+      "median_tokens_per_row": 6768.0,
+      "total_tokens": 33119893,
+      "total_is_estimate": false,
+      "licence": "CC-BY-NC-4.0 \u2014 same NC conflict"
+    },
+    {
+      "dataset": "toolbench",
+      "repo": "tuandunghcmut/toolbench-v1",
+      "lane": "agentic (mixed single/multi-step)",
+      "mode": "full",
+      "status": "ok",
+      "rows_counted": 187542,
+      "total_rows": 187542,
+      "bytes_counted": 1877515047,
+      "words_counted": 248365037,
+      "tokens_counted": 511840048,
+      "mean_tokens_per_row": 2729.2,
+      "median_tokens_per_row": 2544.0,
+      "total_tokens": 511840048,
+      "total_is_estimate": false,
+      "licence": "Apache-2.0 (mirror of OpenBMB/ToolBench)"
+    },
+    {
+      "dataset": "glaive_fc2",
+      "repo": "lilacai/glaive-function-calling-v2-sharegpt",
+      "lane": "agentic (single-turn FC, some multi-turn)",
+      "mode": "full",
+      "status": "ok",
+      "rows_counted": 112960,
+      "total_rows": 112960,
+      "bytes_counted": 503183913,
+      "words_counted": 70464564,
+      "tokens_counted": 121801121,
+      "mean_tokens_per_row": 1078.3,
+      "median_tokens_per_row": 883.0,
+      "total_tokens": 121801121,
+      "total_is_estimate": false,
+      "licence": "Apache-2.0"
+    },
+    {
+      "dataset": "openthoughts3",
+      "repo": "open-thoughts/OpenThoughts3-1.2M",
+      "lane": "reasoning traces",
+      "mode": "sample",
+      "status": "ok",
+      "rows_counted": 2000,
+      "total_rows": 1200000,
+      "bytes_counted": 95369795,
+      "words_counted": 16737532,
+      "tokens_counted": 30047211,
+      "mean_tokens_per_row": 15023.6,
+      "median_tokens_per_row": 17331.5,
+      "total_tokens": 18028326600,
+      "total_is_estimate": true,
+      "licence": "open (check card)"
+    }
+  ]
+}

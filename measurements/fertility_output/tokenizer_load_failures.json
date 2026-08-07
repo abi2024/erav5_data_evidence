@@ -1,0 +1,3 @@
+{
+  "llama-3.1:meta-llama/Llama-3.1-8B": "OSError: You are trying to access a gated repo.\nMake sure to have access to it at https://huggingface.co/meta"
+}

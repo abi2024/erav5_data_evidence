@@ -1,0 +1,53 @@
+{
+  "source": "https://raw.githubusercontent.com/huggingface/fineweb-2/main/fineweb2-language-distribution.csv",
+  "row": [
+    {
+      "subset": "asm_Beng",
+      "split": "train",
+      "code": "asm",
+      "script": "Beng",
+      "name": "Assamese",
+      "family": "Indo-European",
+      "words": "98018336",
+      "documents": 267371,
+      "utf8_bytes": 1489680674,
+      "utf8_bytes_human": "1.39GB",
+      "parquet_bytes": 385383719,
+      "parquet_bytes_human": "367.53MB",
+      "bible_ratio": "0.003",
+      "wiki_ratio": "0.028"
+    },
+    {
+      "subset": "asm_Beng",
+      "split": "test",
+      "code": "asm",
+      "script": "Beng",
+      "name": "Assamese",
+      "family": "Indo-European",
+      "words": "948945",
+      "documents": 2681,
+      "utf8_bytes": 14451083,
+      "utf8_bytes_human": "13.78MB",
+      "parquet_bytes": 3818410,
+      "parquet_bytes_human": "3.64MB",
+      "bible_ratio": "-",
+      "wiki_ratio": "-"
+    },
+    {
+      "subset": "asm_Beng_removed",
+      "split": "train",
+      "code": "asm",
+      "script": "Beng",
+      "name": "Assamese",
+      "family": "Indo-European",
+      "words": "-",
+      "documents": 271489,
+      "utf8_bytes": 1220210626,
+      "utf8_bytes_human": "1.14GB",
+      "parquet_bytes": 325637283,
+      "parquet_bytes_human": "310.55MB",
+      "bible_ratio": "-",
+      "wiki_ratio": "-"
+    }
+  ]
+}

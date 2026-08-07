@@ -1,0 +1,30 @@
+{
+  "gemma-4 vs sarvam-30b": {
+    "vocab_gemma-4": 262144,
+    "vocab_sarvam-30b": 262144,
+    "shared_strings": 239301,
+    "shared_frac_of_smaller": 0.9129,
+    "same_id_frac_of_shared": 0.9742
+  },
+  "gemma-3 vs sarvam-30b": {
+    "vocab_gemma-3": 262145,
+    "vocab_sarvam-30b": 262144,
+    "shared_strings": 239316,
+    "shared_frac_of_smaller": 0.9129,
+    "same_id_frac_of_shared": 1.0
+  },
+  "gemma-3 vs gemma-4": {
+    "vocab_gemma-3": 262145,
+    "vocab_gemma-4": 262144,
+    "shared_strings": 262125,
+    "shared_frac_of_smaller": 0.9999,
+    "same_id_frac_of_shared": 0.9764
+  },
+  "gemma-3 vs sarvam-1": {
+    "vocab_gemma-3": 262145,
+    "vocab_sarvam-1": 68096,
+    "shared_strings": 34126,
+    "shared_frac_of_smaller": 0.5011,
+    "same_id_frac_of_shared": 0.0
+  }
+}

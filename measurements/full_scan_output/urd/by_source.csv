@@ -1,0 +1,4 @@
+lang,source,rows,bytes,words,published_tokens_M,implied_fertility_ai4bharat,gate,fert_gemma-4,fert_gemma-3,fert_sarvam-1
+urd,pdf,1796861,10385454326,1341238707,1798.4,1.341,PASS,1.422,1.422,7.696
+urd,speech,232,10908112,1435544,23.1,16.091,FAIL,1.509,1.509,6.753
+urd,web,3645253,15741472155,1932695997,1836.5,0.95,FAIL,1.46,1.46,8.147

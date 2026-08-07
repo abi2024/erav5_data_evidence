@@ -1,0 +1,6 @@
+bytes_counted,dataset,lane,licence,mean_tokens_per_row,median_tokens_per_row,mode,repo,rows_counted,status,tokens_counted,total_is_estimate,total_rows,total_tokens,words_counted
+,xlam60k,agentic (single-turn FC),CC-BY-NC-4.0 (gated) — NC conflicts with a released commercial model,,,,Salesforce/xlam-function-calling-60k,,load failed: DatasetNotFoundError,,,,,
+114594069,apigen_mt,agentic (multi-step),CC-BY-NC-4.0 — same NC conflict,6624.0,6768.0,full,Salesforce/APIGen-MT-5k,5000,ok,33119893,False,5000,33119893,15828796
+1877515047,toolbench,agentic (mixed single/multi-step),Apache-2.0 (mirror of OpenBMB/ToolBench),2729.2,2544.0,full,tuandunghcmut/toolbench-v1,187542,ok,511840048,False,187542,511840048,248365037
+503183913,glaive_fc2,"agentic (single-turn FC, some multi-turn)",Apache-2.0,1078.3,883.0,full,lilacai/glaive-function-calling-v2-sharegpt,112960,ok,121801121,False,112960,121801121,70464564
+95369795,openthoughts3,reasoning traces,open (check card),15023.6,17331.5,sample,open-thoughts/OpenThoughts3-1.2M,2000,ok,30047211,True,1200000,18028326600,16737532

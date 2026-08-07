@@ -37,3 +37,13 @@
   our romanised fertility measurement).
 - **Nemotron counts confirmed:** CC-Math-v1 = 133B; CC-Code-v1 = 427.9B.
   These leave Tier-2 limbo once spot-checked against the HF cards.
+
+Sarvam-30B tokenizer is a Gemma-3 derivative — measured: 91.3% of vocabulary identical strings at 100.0% identical IDs; ~22.8K entries replaced with Indic tokens. Own measurement, supersedes the "six identical Table 4 values" inference.
+
+FineWeb-2 _removed per-language sizes ARE published (docs + bytes in the official language-distribution CSV) — Pass 2's NOT FOUND is wrong. Same CSV shows the quality filters removed the majority of Dravidian documents: Telugu 73%, Malayalam 65%, Tamil 60%, vs ~44% for Hindi.
+
+Gemma-4 tokenizer fertility ≡ Gemma-3 on FLORES and code/math (measured, exact). The vocab strings are unchanged; the 2.4% ID permutation explains weight incompatibility only.
+
+Instructor Table 4: Gemma-3, Sarvam-1, Sarvam-30B rows independently replicated to ±0.01 (own run, dev+devtest). Status upgraded from in-house to replicated.
+
+Urdu on a 262K Gemma base = 1.49 — fine. The 8.4 catastrophic case is Sarvam-1-class small vocabs only. Sarvam-30B's replacements touch exactly six Brahmic scripts; Urdu and Assamese ride the Gemma base.

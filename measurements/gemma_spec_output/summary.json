@@ -1,0 +1,111 @@
+{
+  "gemma-4-31b": {
+    "model_type": "gemma4_text",
+    "vocab_size": 262144,
+    "hidden_size": 5376,
+    "intermediate_size": 21504,
+    "num_hidden_layers": 60,
+    "num_attention_heads": 32,
+    "num_key_value_heads": 16,
+    "head_dim": 256,
+    "global_head_dim": 512,
+    "sliding_window": 1024,
+    "max_position_embeddings": 262144,
+    "rope_theta": null,
+    "tie_word_embeddings": true,
+    "repo": "google/gemma-4-31B",
+    "embedding_cost": {
+      "vocab_size": 262144,
+      "hidden_size": 5376,
+      "tie_word_embeddings": true,
+      "embedding_params": 1409286144,
+      "output_head_params": 0,
+      "total_params": 1409286144,
+      "total_params_B": 1.409,
+      "pct_of_40B_target": 3.52,
+      "note": "tied: output head shares the embedding weights, so the cost is vocab x hidden ONCE"
+    }
+  },
+  "gemma-3-27b": {
+    "model_type": "gemma3_text",
+    "vocab_size": null,
+    "hidden_size": 5376,
+    "intermediate_size": 21504,
+    "num_hidden_layers": 62,
+    "num_attention_heads": 32,
+    "num_key_value_heads": 16,
+    "head_dim": 128,
+    "global_head_dim": null,
+    "sliding_window": 1024,
+    "max_position_embeddings": null,
+    "rope_theta": null,
+    "tie_word_embeddings": null,
+    "repo": "google/gemma-3-27b-pt",
+    "embedding_cost": {
+      "note": "vocab_size or hidden_size missing from config"
+    }
+  },
+  "gemma4_tokenizer_smoke_test": {
+    "transformers_version": "5.14.1",
+    "status": "ok",
+    "repo": "google/gemma-4-31B",
+    "tokenizer_vocab_size": 262144,
+    "special_tokens": {
+      "bos_token": "<bos>",
+      "eos_token": "<eos>",
+      "unk_token": "<unk>",
+      "pad_token": "<pad>",
+      "mask_token": "<mask>",
+      "audio_token": "<|audio|>",
+      "boa_token": "<|audio>",
+      "boi_token": "<|image>",
+      "eoa_token": "<audio|>",
+      "eoc_token": "<channel|>",
+      "eoi_token": "<image|>",
+      "eot_token": "<turn|>",
+      "escape_token": "<|\"|>",
+      "etc_token": "<tool_call|>",
+      "etd_token": "<tool|>",
+      "etr_token": "<tool_response|>",
+      "image_token": "<|image|>",
+      "soc_token": "<|channel>",
+      "sot_token": "<|turn>",
+      "stc_token": "<|tool_call>",
+      "std_token": "<|tool>",
+      "str_token": "<|tool_response>",
+      "think_token": "<|think|>"
+    },
+    "samples": {
+      "english": {
+        "words": 13,
+        "tokens": 14,
+        "tokens_per_word": 1.08
+      },
+      "hindi_deva": {
+        "words": 11,
+        "tokens": 13,
+        "tokens_per_word": 1.18
+      },
+      "hindi_roman": {
+        "words": 11,
+        "tokens": 19,
+        "tokens_per_word": 1.73
+      },
+      "odia": {
+        "words": 8,
+        "tokens": 34,
+        "tokens_per_word": 4.25
+      },
+      "telugu": {
+        "words": 6,
+        "tokens": 16,
+        "tokens_per_word": 2.67
+      },
+      "python_code": {
+        "words": 12,
+        "tokens": 28,
+        "tokens_per_word": 2.33
+      }
+    }
+  }
+}

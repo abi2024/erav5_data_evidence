@@ -1,0 +1,14 @@
+lang,language,sentences,words,gemma-4,gemma-3,sarvam-1,sarvam-30b
+eng_Latn,English,2009,42855,1.237,1.237,1.431,1.237
+hin_Deva,Hindi,2009,50250,1.385,1.385,1.403,1.385
+ben_Beng,Bengali,2009,38262,1.676,1.676,2.047,1.676
+tam_Taml,Tamil,2009,32909,2.365,2.365,2.155,2.365
+tel_Telu,Telugu,2009,33326,2.829,2.829,2.131,2.318
+mal_Mlym,Malayalam,2009,29307,3.327,3.327,2.834,2.935
+mar_Deva,Marathi,2009,37111,1.988,1.988,1.766,1.988
+guj_Gujr,Gujarati,2009,40966,2.401,2.401,1.802,1.934
+urd_Arab,Urdu,2009,54311,1.49,1.49,8.371,1.49
+kan_Knda,Kannada,2009,31530,3.254,3.254,2.393,2.556
+pan_Guru,Punjabi,2009,50445,2.824,2.824,1.683,1.631
+ory_Orya,Odia,2009,38534,4.834,4.834,2.325,1.966
+asm_Beng,Assamese,2009,37859,2.815,2.815,4.744,2.815

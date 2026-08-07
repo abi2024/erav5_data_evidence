@@ -1,0 +1,14 @@
+{
+  "measured": [
+    "rows, bytes, words per source type, from one full shard per language",
+    "tokens per word per tokenizer, from a reservoir sample of that shard"
+  ],
+  "extrapolated": [
+    "est_total_words_M scales the sampled shard by (total compressed bytes of all shards / compressed bytes of sampled shard); assumes uniform compression and representative shard contents",
+    "est_tokens_M_* = est_total_words_M * measured fertility"
+  ],
+  "published_source": "arXiv:2403.06350 Table 2 (arXiv version only), counted with AI4Bharat's own tokenizer",
+  "sample_docs_per_type": 200,
+  "max_chars_per_doc": 10000,
+  "seed": 42
+}

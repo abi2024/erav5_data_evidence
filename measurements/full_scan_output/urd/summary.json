@@ -1,0 +1,52 @@
+{
+  "lang": "urd",
+  "shards_scanned": 27,
+  "exact_scan": true,
+  "gate_overall": "FAIL",
+  "gate_range": [
+    1.3,
+    2.79
+  ],
+  "by_source": [
+    {
+      "lang": "urd",
+      "source": "pdf",
+      "rows": 1796861,
+      "bytes": 10385454326,
+      "words": 1341238707,
+      "published_tokens_M": 1798.4,
+      "implied_fertility_ai4bharat": 1.341,
+      "gate": "PASS",
+      "fert_gemma-4": 1.422,
+      "fert_gemma-3": 1.422,
+      "fert_sarvam-1": 7.696
+    },
+    {
+      "lang": "urd",
+      "source": "speech",
+      "rows": 232,
+      "bytes": 10908112,
+      "words": 1435544,
+      "published_tokens_M": 23.1,
+      "implied_fertility_ai4bharat": 16.091,
+      "gate": "FAIL",
+      "fert_gemma-4": 1.509,
+      "fert_gemma-3": 1.509,
+      "fert_sarvam-1": 6.753
+    },
+    {
+      "lang": "urd",
+      "source": "web",
+      "rows": 3645253,
+      "bytes": 15741472155,
+      "words": 1932695997,
+      "published_tokens_M": 1836.5,
+      "implied_fertility_ai4bharat": 0.95,
+      "gate": "FAIL",
+      "fert_gemma-4": 1.46,
+      "fert_gemma-3": 1.46,
+      "fert_sarvam-1": 8.147
+    }
+  ],
+  "note": "Exact full-corpus counts; no extrapolation. Implied fertility = published Table 2 tokens / measured words."
+}
