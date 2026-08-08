@@ -31,7 +31,7 @@ integrated; publish checklist in Open actions).
 | `gemma_spec_output/` | 08-06 | Gemma 4 31B: hidden **5376**, **tie_word_embeddings=True**, embed+head **1.409B = 3.52% of 40B**; raw configs saved | ✅ |
 | `fertility_output/` | 08-07 | Full FLORES dev+devtest grid, 13 langs × 4 tokenizers; code/math tokens/char; vocab-overlap matrix | ✅ |
 | `fineweb2_output/` | 08-07 | Official per-language words/docs/bytes incl. **Assamese 98.0M words**; `_removed` sizes (they ARE published); Dravidian removal rates | ✅ |
-| `token_counts_output/` | 08-08 | OpenThoughts3 ≈ **18.0B tokens** (EST from 2K-row sample; mean 15.0K tok/trace — first count anywhere) · Glaive **121.8M** (largest usable Apache FC set) | ✅ partial · xlam / APIGen-MT / ToolBench rows still to read from `token_counts.csv` |
+| `token_counts_output/` | 08-08 | OpenThoughts3 ≈ **18.0B tokens** (EST from 2K-row sample; mean 15.0K tok/trace — first count anywhere) · Glaive **121.8M** (largest usable Apache FC set) | ✅  |
 | `full_scan_output/urd/` | 08-08 | Exact 27/27-shard counts: **1,932.7M web words**. Gate FAIL is the finding — published Table 2 Urdu row fails reconciliation (web implied fertility 0.95; speech ~10× short; PDF reconciles) | ✅ |
 | `requirements.lock.txt` | 08-07 | Environment pin for all Tier-0 numbers | ✅ |
 
@@ -59,7 +59,6 @@ Scripts (all in `measurements/scripts/`, run from `measurements/`):
 |---|---|
 | `2026-08-06_pass1_assignment-gaps.md` | ✅ filed · verify-first: ANI primary order; OLMo 3 recipe |
 | `2026-08-06_pass2_real-run.md` | ✅ filed · §1,§3 feed S3; §2,4–8 parked · **verify-first: MixMinMatch (arXiv:2512.18834) — the 41.5% overlap number is load-bearing** |
-| original deep-research brief | superseded-in-places header applied; 22 post-2025 items remain unchecked — verify only if cited |
 
 ### Tier 3 — `corrections.md`
 All dead claims live there. Check it before citing ANY document written
@@ -181,21 +180,6 @@ Tags: **[T0]** measured · **[T1]** verified · **[T2]** unverified · **[OA]** 
 3. OPUS golden-proxy split A/B contamination test.
 
 ---
-
-## Open actions
-1. ⏳ Read the three remaining rows (xlam / APIGen-MT / ToolBench) from
-   `token_counts_output/token_counts.csv`; check the OpenThoughts3 MEDIAN —
-   if far below the 15.0K mean, reasoning-band boundaries come from
-   percentiles, not the mean.
-2. 🚢 Publish: fill `[repo link]` in `index.html`, one end-to-end read in
-   your own voice, Netlify Drop, submit the link.
-3. 📖 Read arXiv:2605.12715 §22/§19.5/§19.6 → append to its Tier-1 file.
-4. 🔍 Verify MixMinMatch (arXiv:2512.18834) — 41.5% is load-bearing.
-5. 🔍 Pull the primary ANI order (2026 DHC 5900) before quoting.
-6. 📄 File the seven pending `verified/` sources from the chat receipts.
-
-(The research→ledger→draft sequence is complete. Items 3–6 harden the repo
-for S4–S6 and can follow publication.)
 
 ## Conventions
 - One file per source in `verified/`; header → licence box → receipts →

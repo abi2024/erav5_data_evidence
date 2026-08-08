@@ -477,3 +477,34 @@ setting to adopt.
 ## Dated notes (append below; never edit above)
 - 2026-08-07: promoted to Tier 1 on receipt of the per-question verbatim
   dossier. Open action: §22 / §19.5 / §19.6 direct read.
+- 2026-08-08: **Direct fetch of v2 HTML. Main body now verified verbatim** —
+  every quote in the dossier checks out (§3 methodology, Eq 3.1, §4 findings
+  incl. "the optimal repetition decreases with model size", §5 D_eff
+  formulas, §6 Eq 6.1). Authors confirmed: Sedova, Seto, Schluter, Ablin
+  (Apple/ITU), v1 12 May / v2 15 May 2026.
+  **§22 / §19.5 / §19.6 STILL NOT RETRIEVED** — the HTML render truncates
+  before the appendices on both attempts. Open action stands; try the PDF.
+
+  THREE NEW FINDINGS not in the dossier:
+  1. Table 1 (test wR²): L_fix scores 0.95 German / 0.88 Maths / 0.71
+     Quality / 0.80 Wiki-peS2o. But **L_size — the CROSS-SCALE
+     extrapolation formula — scores only 0.65 German / 0.73 Maths**, fitted
+     on smaller models and tested on the held-out largest. Their own
+     size-extrapolation quality is mediocre; another reason the 15-20
+     figure does not transfer upward.
+  2. Table 2 (tokens wasted vs oracle by following each law's predicted
+     optimum): **L_fix median 26%, mean 34%, p90 76%.** Even the best law
+     wastes a quarter of tokens at the median. Budget accordingly if we run
+     the Eq 6.1 procedure.
+  3. §4 "Broad Target Data Filters Can Beat More Repetitions" —
+     **relaxing a quality threshold to get more data beats repeating a
+     narrow high-quality slice.** At 30B tokens, Q90-99 reaches loss 2.33
+     vs 2.80 for Q99-100. Q99-100 tolerates only h<=0.1 without
+     overfitting; Q90-99 supports h up to 0.4.
+     DIRECT INDIC CONSEQUENCE (own analysis): this argues for admitting
+     Sangraha's PDF bucket (lower confidence, ~13.9B more tokens) rather
+     than repeating web-only 3-4x — the opposite of our current draft. Not
+     a settled call: their quality axis is a classifier threshold, ours is
+     a PROVENANCE question (translated vs native), which is a different
+     kind of degradation. Flag as an open trade in the report, do not
+     silently flip the plan.
