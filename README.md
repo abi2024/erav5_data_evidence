@@ -14,8 +14,13 @@ S4–S6 / real-run work. **Everything here is tiered by provenance, not topic**
 | P | Parked — S4–S6 material | pointer sentence at most in S3 |
 
 Last updated: **2026-08-08**
-Deliverable: **S3 report drafted** (`index.html`, all measured findings
-integrated; publish checklist in Open actions).
+Deliverable: **S3 report complete** (`index.html` — every figure final;
+publish steps in Open actions).
+
+**Post-S3, this repo is the substrate for S4–S6.** `measurements/scripts/`
+is already the S4 cleaning-pipeline skeleton (streaming parquet, per-source
+grouping, byte/word accounting); the Tier-0 CSV schema is a first draft of
+S6's manifest fields. Don't rebuild what's here.
 
 ---
 
@@ -25,14 +30,14 @@ integrated; publish checklist in Open actions).
 
 | Artifact | Date | What it established | Status |
 |---|---|---|---|
-| `sangraha_analysis_output/` | 08-05 | `type` field = per-doc web/pdf/speech tag (undocumented); per-language web-only supply, 12 langs; fertility on real web text reproduces instructor Table 4 within 7%; Sarvam-1 Urdu 8.22 t/w | ✅ (Urdu supply cell invalid — see full scan) |
+| `sangraha_analysis_output/` | 08-05 | `type` field = per-doc web/pdf/speech tag (undocumented anywhere); per-language web-only supply, 12 langs; fertility on real web text reproduces instructor Table 4 within 7% | ✅ (Urdu superseded by the full scan below — the estimate was sound) |
 | `sangraha_analysis_output/romanised_vs_native.csv` + `romanised_summary.md` | 08-05/08 | Romanised vs native fertility, 12 langs — first measurement anywhere. Cost tracks script coverage (Hindi +33% ↔ Odia −48% on the 262K base); early "romanised ≤ native" generalization retracted | ✅ |
 | Assamese full 3-shard count | 08-05 | web 47.6% / pdf 52.1% / speech 0.2% by BYTES; rows-vs-bytes trap measured at 2.7× | ✅ |
 | `gemma_spec_output/` | 08-06 | Gemma 4 31B: hidden **5376**, **tie_word_embeddings=True**, embed+head **1.409B = 3.52% of 40B**; raw configs saved | ✅ |
 | `fertility_output/` | 08-07 | Full FLORES dev+devtest grid, 13 langs × 4 tokenizers; code/math tokens/char; vocab-overlap matrix | ✅ |
 | `fineweb2_output/` | 08-07 | Official per-language words/docs/bytes incl. **Assamese 98.0M words**; `_removed` sizes (they ARE published); Dravidian removal rates | ✅ |
-| `token_counts_output/` | 08-08 | OpenThoughts3 ≈ **18.0B tokens** (EST from 2K-row sample; mean 15.0K tok/trace — first count anywhere) · Glaive **121.8M** (largest usable Apache FC set) | ✅  |
-| `full_scan_output/urd/` | 08-08 | Exact 27/27-shard counts: **1,932.7M web words**. Gate FAIL is the finding — published Table 2 Urdu row fails reconciliation (web implied fertility 0.95; speech ~10× short; PDF reconciles) | ✅ |
+| `token_counts_output/` | 08-08 | OpenThoughts3 ≈ **18.0B** (EST, 2K-row sample; **median 17.3K** tok/trace, left-skewed → no short band in the open supply) · ToolBench **511.8M** · Glaive **121.8M** · APIGen-MT **33.1M** (NC) · xlam gated-NC, uncounted. **Agentic total 667M / 634M licence-clean = 27× smaller than reasoning.** First counts anywhere | ✅ |
+| `full_scan_output/urd/` | 08-08 | Exact 27/27-shard counts: **1,932.7M web words**. Gate FAIL is the finding — the published Table 2 Urdu row fails reconciliation (web implied fertility 0.95; speech ~10× short; PDF reconciles at 1.34) | ✅ |
 | `requirements.lock.txt` | 08-07 | Environment pin for all Tier-0 numbers | ✅ |
 
 Scripts (all in `measurements/scripts/`, run from `measurements/`):
@@ -44,34 +49,32 @@ Scripts (all in `measurements/scripts/`, run from `measurements/`):
 
 | File | Status |
 |---|---|
-| `arxiv-2605.12715-mixture-repetition.md` | ✅ filed · **open: read §22 / §19.5 / §19.6 on arXiv, append** |
-| BrahmicTokenizer-131K paper (arXiv:2605.29379) — full Table 4 + Table 11 + provenance note (author = course instructor, single-author, in-house) | 📄 TO FILE (receipts in chat log) |
-| Sangraha / IndicLLMSuite (arXiv:2403.06350) — Table 1 semantics, Table 2 web/pdf/speech, Verified ≠ native, licence composition | 📄 TO FILE |
-| Trillion-7B (arXiv:2504.15431) — Korean-token ablation; shipped 5–16× own optimum for inference/context | 📄 TO FILE |
-| Magic Correlations (arXiv:2602.11217, GDM) — sign-flip 240M→1B; weak design caveats (3 x-values, aliased confounds, appendix finding) | 📄 TO FILE |
-| Gemma 4 release facts (Apr 2026; 31B dense 30.7B; 262,144; Apache 2.0) | 📄 TO FILE |
-| IndicCorp v2 = 24.023B (ACL Fig. 2) · Nemotron-CC-Math 133B · Nemotron-CC-Code 427.9B | 📄 TO FILE |
-| SWE-bench Verified retirement (Feb 2026, 59.4% flawed tests) | 📄 TO FILE |
+| `arxiv-2605.12715-mixture-repetition.md` | ✅ main body verified verbatim · **open: §22 / §19.5 / §19.6 — HTML truncates, use the PDF** |
+| `arxiv-2605.29379-brahmic-tokenizer.md` | ✅ Table 4 + Table 11 verbatim; instructor-provenance flag inside |
+| `arxiv-2403.06350-sangraha.md` | ✅ Table 1/2 semantics; Verified ≠ native; our Urdu reconciliation failure |
+| `arxiv-2512.18834-mixminmatch.md` | ✅ paper confirmed real (Alrashed & Orabona) · **the 40%+ headline is stated for ARABIC; the Hindi 41.5% is still unverified** |
+| `misc-verified-facts.md` | ✅ Gemma 4 · Trillion-7B · Magic Correlations (with weak-design caveats) · SWE-bench retirement · Nemotron counts |
 
 ### Tier 2 — unverified (`unverified/`)
 
 | File | Notes |
 |---|---|
 | `2026-08-06_pass1_assignment-gaps.md` | ✅ filed · verify-first: ANI primary order; OLMo 3 recipe |
-| `2026-08-06_pass2_real-run.md` | ✅ filed · §1,§3 feed S3; §2,4–8 parked · **verify-first: MixMinMatch (arXiv:2512.18834) — the 41.5% overlap number is load-bearing** |
+| `2026-08-06_pass2_real-run.md` | ✅ filed · §1,§3 fed S3; §2,4–8 parked · MixMinMatch partly promoted (see `verified/`) — **the Hindi 41.5% and the pairwise overlap table remain unverified** |
+| original deep-research brief | superseded-in-places header applied; ~22 post-2025 items unchecked — verify only if cited |
 
 ### Tier 3 — `corrections.md`
 All dead claims live there. Check it before citing ANY document written
 before 08-07. Highlights: Gemma 4 exists (tied embeddings at 30.7B);
 Sangraha "Verified" ≠ native; never sum Indic corpora; FineWeb-2 counts are
 WORDS; tau3 doesn't exist; ⅓-synthetic ceiling is folklore; NCERT and
-eGyanKosh are closed; Sangraha Table 2 Urdu row fails reconciliation with
-the shipped corpus (budget from our exact counts); two own-analysis
+eGyanKosh are closed; the Sangraha Table 2 Urdu row fails reconciliation
+with the shipped corpus (budget from our exact counts); two own-analysis
 retractions logged (Urdu shard-bias diagnosis; "romanised ≤ native").
 
 ### Parked (`parked/`)
 Pass-2 §2 (Indic OCR), §4 (anneal/staging), §5 (long-context), §6
-(safety/PII), §7 (decontam infra), §8 (ASR) → S4–S6. Plus the two S5
+(safety/PII), §7 (decontam infra), §8 (ASR) → S4–S6. Plus the three S5
 experiment cards (below) and Compute-Optimal-Tokenization Appendix D.
 
 ---
@@ -99,11 +102,11 @@ Tags: **[T0]** measured · **[T1]** verified · **[T2]** unverified · **[OA]** 
 - **Assamese is the untouched gap** (2.815 everywhere) — the one marginal
   tokenizer contribution nobody has shipped. [T0/OA]
 - Instructor Table 4: **independently replicated to ±0.01** on all shared
-  rows (13 langs, own code, FLORES dev+devtest); his web-vs-FLORES gap ≤7%
-  measured on real Sangraha text. Status: in-house → replicated. [T0]
+  rows (13 langs, own code, FLORES dev+devtest); the web-vs-FLORES gap is
+  ≤7% on real Sangraha text. Status: in-house → replicated. [T0]
 - Vocab-size ≠ everything: at equal budgets, Indic-trained beats general by
   ~2× (Sarvam-1@68K 2.30 vs Krutrim@70K 5.03 Brahmic mean). Training data
-  dominates once size is adequate. [T1-pending, from Table 4]
+  dominates once size is adequate. [T1]
 
 ### Indic supply
 - Sangraha ships an undocumented per-document **`type` = web/pdf/speech**
@@ -114,8 +117,8 @@ Tags: **[T0]** measured · **[T1]** verified · **[T2]** unverified · **[OA]** 
   [T0/T1] Provenance risk concentrates where supply is thinnest (Assamese
   55.8% PDF, Urdu 49.2%). [T1]
 - **FineWeb-2 rows (WORDS)**: Hindi 11.17B … **Assamese 98.0M** — but NOT
-  additive with Sangraha (Hindi overlap ~46% [T2-MixMinMatch]); union math
-  or ranges only. [T0/T2]
+  additive with Sangraha (Hindi overlap ~46% [T2]); union math or ranges
+  only. [T0/T2]
 - **FineWeb-2's own filters removed the majority of Dravidian docs**:
   Telugu 73%, Malayalam 65%, Tamil 60% vs Hindi ~44% — the S3 filter-bias
   lecture, quantified on the flagship multilingual corpus; `_removed` bytes
@@ -134,9 +137,11 @@ Tags: **[T0]** measured · **[T1]** verified · **[T2]** unverified · **[OA]** 
   Earlier "shard-0 sampling bias" diagnosis retracted: the full scan
   reproduces 0.95 exactly.
 - **Reasoning supply is large; agentic is not** [T0]: OpenThoughts3 ≈ 18.0B
-  tokens (mean 15.0K/trace — the long band is supplied directly; the short
-  band needs separate sourcing) vs Glaive 121.8M as the largest usable
-  function-calling set measured so far.
+  tokens (median 17.3K/trace, left-skewed — the long band is supplied
+  directly, the short band does not exist in the open supply) against a
+  total open agentic supply of **667M tokens** (ToolBench 511.8M, Glaive
+  121.8M, APIGen-MT 33.1M), only **634M licence-clean** — APIGen-MT and
+  xlam-60k are CC-BY-NC. **27× less agentic than reasoning.**
 - Romanised-Indic fertility, first measurement anywhere [T0]: cost
   anti-correlates with native-script coverage — Hindi +33% (2.11 vs 1.59),
   Odia −48%, crossover ≈ native fertility 3; Sarvam-1 corroborates from the
@@ -148,8 +153,20 @@ Tags: **[T0]** measured · **[T1]** verified · **[T2]** unverified · **[OA]** 
 - The hard ~4-epoch cap does NOT govern a scarce lane inside a mixture:
   fresh generic tokens "effectively regularize" and the optimum reaches
   15–20 — at ≤805M params, German/French/Swahili, as a loss-optimum. [T1]
-- MAY NOT transfer the number to 40B: optimum *decreases* with scale
+- MAY NOT transfer the number to 40B: the optimum *decreases* with scale
   (optimal share collapses 9.5%→1.9% across their ladder). [T1]
+- Their own cross-scale formula is weak: L_size test wR² **0.65** (German)
+  against 0.95 for the fixed-size fit — a second reason the number doesn't
+  travel upward. [T1]
+- Following even the best law wastes **26% of tokens at the median** vs the
+  oracle mixture (mean 34%, p90 76%). Budget for that if we run Eq. 6.1. [T1]
+- **§4: broadening a quality filter beats repeating a narrow slice** —
+  Q90-99 reaches loss 2.33 vs 2.80 for Q99-100 at 30B tokens; the narrow set
+  tolerates only h≤0.1 before overfitting, the broad one h≤0.4. [T1]
+  This is the sharpest attack on our web-only Indic plan. NOT a flip: their
+  axis is a classifier score, ours is provenance (translated vs native),
+  which degrades differently. Logged as an open trade in the report's
+  objections table. [OA]
 - S5 experiment card #2: fit their repetition law on our proxy ladder with
   real Odia + production tokenizer, solve Eq. 6.1 for optimal r. Their own
   endorsed procedure. [OA]
@@ -166,11 +183,12 @@ Tags: **[T0]** measured · **[T1]** verified · **[T2]** unverified · **[OA]** 
   third pairs with our romanised measurement). [T2, documented searches]
 
 ### Benchmarks
-- SWE-bench Verified retired Feb 2026 (59.4% flawed tests) → LiveCodeBench +
-  SWE-bench Pro. tau3 doesn't exist; tau2 current. BFCL v4 Apr 2026.
-  ParamBench = 17,275 Hindi MCQs (v2). MILU = the worldview instrument;
-  IndicMMLU-Pro is MT-translated (tests translation, not worldview [OA]).
-  Fertility benchmark doubles as a tokenizer-freeze regression test. [T2/T0]
+- SWE-bench Verified retired Feb 2026 (59.4% flawed tests, OpenAI's own
+  audit) → LiveCodeBench + SWE-bench Pro. tau3 doesn't exist; tau2 current.
+  BFCL v4 Apr 2026. ParamBench = 17,275 Hindi MCQs (v2). MILU = the
+  worldview instrument; IndicMMLU-Pro is MT-translated (tests translation,
+  not worldview [OA]). Our fertility benchmark doubles as a tokenizer-freeze
+  regression test. [T1/T2/T0]
 
 ### S5 cards (parked, spend where graded)
 1. Proxy-rank validity: half the "1B" is embedding table; known-sign
@@ -181,6 +199,22 @@ Tags: **[T0]** measured · **[T1]** verified · **[T2]** unverified · **[OA]** 
 
 ---
 
+## Open actions
+1. 🚢 **Publish** — `[repo link]` in `index.html`, own-voice read, Netlify
+   Drop, submit.
+2. 📖 arXiv:2605.12715 §22 / §19.5 / §19.6 — **via the PDF**; the HTML
+   render truncates before the appendices (two attempts). Append to its
+   Tier-1 file.
+3. 🔍 MixMinMatch Table 1/2 — confirm the Hindi 41.5% and the pairwise
+   overlap figures before either enters a report.
+4. 🔍 Primary ANI order (2026 DHC 5900) — read it before quoting.
+5. ➡️ **S4**: the dataset is already chosen (one Sangraha shard, 10–100M
+   range); the defect list is already measured (joiners, three code
+   collisions, the unclassified PDF bucket, romanised handling); the
+   "right statistics" are the ones these scripts already compute.
+
+---
+
 ## Conventions
 - One file per source in `verified/`; header → licence box → receipts →
   dated notes; append-only below the line.
@@ -188,5 +222,5 @@ Tags: **[T0]** measured · **[T1]** verified · **[T2]** unverified · **[OA]** 
   FOUND.
 - Scripts run from `measurements/`; outputs commit next to scripts; a number
   without its generator decays into a claim.
-- Blocked in memory of V4's Telugu bug: never trust a language code from a
-  path (`ori`/`ory`, `nep`/`npi`, FLORES `ory_` — three collisions found).
+- Never trust a language code from a path (`ori`/`ory`, `nep`/`npi`, FLORES
+  `ory_` — three collisions found), in memory of V4's Telugu bug.
