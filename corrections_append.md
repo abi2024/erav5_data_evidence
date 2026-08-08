@@ -47,3 +47,5 @@ Gemma-4 tokenizer fertility ≡ Gemma-3 on FLORES and code/math (measured, exact
 Instructor Table 4: Gemma-3, Sarvam-1, Sarvam-30B rows independently replicated to ±0.01 (own run, dev+devtest). Status upgraded from in-house to replicated.
 
 Urdu on a 262K Gemma base = 1.49 — fine. The 8.4 catastrophic case is Sarvam-1-class small vocabs only. Sarvam-30B's replacements touch exactly six Brahmic scripts; Urdu and Assamese ride the Gemma base.
+
+Retracted (own generalization): "romanised ≤ native for both tokenizer families" — extrapolated from Assamese (n=1); the full 12-language table falsifies it. Replacement finding [T0]: romanisation cost anti-correlates with native-script coverage (Gemma base: Hindi +33% ↔ Odia −48%; crossover ≈ native fertility 3; Sarvam-1 corroborates from the opposite coverage profile). Hinglish carries a premium, not a discount.
