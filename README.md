@@ -13,7 +13,9 @@ S4–S6 / real-run work. **Everything here is tiered by provenance, not topic**
 | **3** | corrections.md — dead claims | check before citing any older doc |
 | P | Parked — S4–S6 material | pointer sentence at most in S3 |
 
-Last updated: **2026-08-07**
+Last updated: **2026-08-08**
+Deliverable: **S3 report drafted** (`index.html`, all measured findings
+integrated; publish checklist in Open actions).
 
 ---
 
@@ -24,13 +26,13 @@ Last updated: **2026-08-07**
 | Artifact | Date | What it established | Status |
 |---|---|---|---|
 | `sangraha_analysis_output/` | 08-05 | `type` field = per-doc web/pdf/speech tag (undocumented); per-language web-only supply, 12 langs; fertility on real web text reproduces instructor Table 4 within 7%; Sarvam-1 Urdu 8.22 t/w | ✅ (Urdu supply cell invalid — see full scan) |
-| `sangraha_analysis_output/romanised_vs_native.csv` | 08-05 | Romanised vs native fertility, 12 langs (Assamese: romanised cheaper for both tokenizers). No published equivalent exists. | ✅ · summary report pending |
+| `sangraha_analysis_output/romanised_vs_native.csv` + `romanised_summary.md` | 08-05/08 | Romanised vs native fertility, 12 langs — first measurement anywhere. Cost tracks script coverage (Hindi +33% ↔ Odia −48% on the 262K base); early "romanised ≤ native" generalization retracted | ✅ |
 | Assamese full 3-shard count | 08-05 | web 47.6% / pdf 52.1% / speech 0.2% by BYTES; rows-vs-bytes trap measured at 2.7× | ✅ |
 | `gemma_spec_output/` | 08-06 | Gemma 4 31B: hidden **5376**, **tie_word_embeddings=True**, embed+head **1.409B = 3.52% of 40B**; raw configs saved | ✅ |
 | `fertility_output/` | 08-07 | Full FLORES dev+devtest grid, 13 langs × 4 tokenizers; code/math tokens/char; vocab-overlap matrix | ✅ |
 | `fineweb2_output/` | 08-07 | Official per-language words/docs/bytes incl. **Assamese 98.0M words**; `_removed` sizes (they ARE published); Dravidian removal rates | ✅ |
-| `token_counts_output/` | — | Agentic + reasoning lane tokens (xlam, APIGen-MT, ToolBench, Glaive, OpenThoughts3) | ⏳ running |
-| `full_scan_output/urd/` | — | Exact Urdu counts, no extrapolation, sanity gate vs Table 2 | ⏳ overnight |
+| `token_counts_output/` | 08-08 | OpenThoughts3 ≈ **18.0B tokens** (EST from 2K-row sample; mean 15.0K tok/trace — first count anywhere) · Glaive **121.8M** (largest usable Apache FC set) | ✅ partial · xlam / APIGen-MT / ToolBench rows still to read from `token_counts.csv` |
+| `full_scan_output/urd/` | 08-08 | Exact 27/27-shard counts: **1,932.7M web words**. Gate FAIL is the finding — published Table 2 Urdu row fails reconciliation (web implied fertility 0.95; speech ~10× short; PDF reconciles) | ✅ |
 | `requirements.lock.txt` | 08-07 | Environment pin for all Tier-0 numbers | ✅ |
 
 Scripts (all in `measurements/scripts/`, run from `measurements/`):
@@ -64,7 +66,9 @@ All dead claims live there. Check it before citing ANY document written
 before 08-07. Highlights: Gemma 4 exists (tied embeddings at 30.7B);
 Sangraha "Verified" ≠ native; never sum Indic corpora; FineWeb-2 counts are
 WORDS; tau3 doesn't exist; ⅓-synthetic ceiling is folklore; NCERT and
-eGyanKosh are closed; Urdu supply estimate invalid (fertility numbers stand).
+eGyanKosh are closed; Sangraha Table 2 Urdu row fails reconciliation with
+the shipped corpus (budget from our exact counts); two own-analysis
+retractions logged (Urdu shard-bias diagnosis; "romanised ≤ native").
 
 ### Parked (`parked/`)
 Pass-2 §2 (Indic OCR), §4 (anneal/staging), §5 (long-context), §6
@@ -123,9 +127,23 @@ Tags: **[T0]** measured · **[T1]** verified · **[T2]** unverified · **[OA]** 
 - **Odia: planning band 2.6B (r=4) – 9.8B (r=15, unsupported at 40B)**;
   Tier-2 with a conditional path to Tier-1, resolved by the proxy
   experiment. [T1/OA]
-- Romanised ≤ native fertility (Assamese measured; 12-lang summary pending)
-  — romanised Indic, how people actually type, is not a fertility problem;
-  no published measurement exists anywhere. [T0]
+- **Urdu resolved to Tier-1** [T0]: 1,932.7M web words exact × measured
+  fertility 1.49 → ~2.9B tokens/pass, ~3 passes at the 8B target. The
+  published Table 2 Urdu row fails reconciliation with the shipped corpus
+  (web implied 0.95 — impossible; speech ~10× short); budget from our
+  counts, not theirs — words-first denomination made the plan immune.
+  Earlier "shard-0 sampling bias" diagnosis retracted: the full scan
+  reproduces 0.95 exactly.
+- **Reasoning supply is large; agentic is not** [T0]: OpenThoughts3 ≈ 18.0B
+  tokens (mean 15.0K/trace — the long band is supplied directly; the short
+  band needs separate sourcing) vs Glaive 121.8M as the largest usable
+  function-calling set measured so far.
+- Romanised-Indic fertility, first measurement anywhere [T0]: cost
+  anti-correlates with native-script coverage — Hindi +33% (2.11 vs 1.59),
+  Odia −48%, crossover ≈ native fertility 3; Sarvam-1 corroborates from the
+  opposite coverage profile. Hinglish is budgeted at a PREMIUM, not a
+  discount. (Earlier "romanised ≤ native" generalization from Assamese n=1:
+  retracted.)
 
 ### Repetition (arXiv:2605.12715, Tier 1)
 - The hard ~4-epoch cap does NOT govern a scarce lane inside a mixture:
@@ -165,14 +183,19 @@ Tags: **[T0]** measured · **[T1]** verified · **[T2]** unverified · **[OA]** 
 ---
 
 ## Open actions
-1. ⏳ Collect: `workqueue_token_counter.py` output · Urdu full scan (gate
-   must land 1.3–2.79) · `romanised_report.py` off existing CSV.
-2. 📖 Read arXiv:2605.12715 §22/§19.5/§19.6 → append to its Tier-1 file.
-3. 🔍 Verify MixMinMatch (arXiv:2512.18834) — 41.5% is load-bearing.
-4. 🔍 Pull the primary ANI order (2026 DHC 5900) before quoting.
-5. 📄 File the seven pending `verified/` sources from the chat receipts.
-6. Then: **M1 supply ledger → M2/M3 calls → write** (milestone map). No new
-   research opens before a draft exists.
+1. ⏳ Read the three remaining rows (xlam / APIGen-MT / ToolBench) from
+   `token_counts_output/token_counts.csv`; check the OpenThoughts3 MEDIAN —
+   if far below the 15.0K mean, reasoning-band boundaries come from
+   percentiles, not the mean.
+2. 🚢 Publish: fill `[repo link]` in `index.html`, one end-to-end read in
+   your own voice, Netlify Drop, submit the link.
+3. 📖 Read arXiv:2605.12715 §22/§19.5/§19.6 → append to its Tier-1 file.
+4. 🔍 Verify MixMinMatch (arXiv:2512.18834) — 41.5% is load-bearing.
+5. 🔍 Pull the primary ANI order (2026 DHC 5900) before quoting.
+6. 📄 File the seven pending `verified/` sources from the chat receipts.
+
+(The research→ledger→draft sequence is complete. Items 3–6 harden the repo
+for S4–S6 and can follow publication.)
 
 ## Conventions
 - One file per source in `verified/`; header → licence box → receipts →
@@ -183,27 +206,3 @@ Tags: **[T0]** measured · **[T1]** verified · **[T2]** unverified · **[OA]** 
   without its generator decays into a claim.
 - Blocked in memory of V4's Telugu bug: never trust a language code from a
   path (`ori`/`ory`, `nep`/`npi`, FLORES `ory_` — three collisions found).
-
-# 1. Gemma 4/3 config + tokenizer smoke test        (~1 min)
-python scripts/gemma_spec.py
-
-# 2. FLORES fertility benchmark + vocab overlap     (~10-30 min)
-python scripts/fertility_benchmark.py
-
-# 3. FineWeb-2 language distribution                (~1 min)
-python scripts/fineweb2_langdist.py
-
-# 4. Sangraha per-language analysis                 (~10 GB down, 1-2 hrs)
-python scripts/sangraha_analysis.py
-#    subset instead:  python scripts/sangraha_analysis.py --langs asm ori urd
-#    halve downloads: add --skip-romanised
-
-# 5. Romanised summary — NEEDS step 4's output      (seconds)
-python scripts/romanised_report.py
-
-# 6. Work-queue token counts                        (~few GB; xlam is gated)
-python scripts/workqueue_token_counter.py
-
-# 7. Urdu full scan — exact, no extrapolation       (~25-30 GB transfer; overnight)
-python scripts/sangraha_full_scan.py --lang urd
-#    quick smoke test first: add --max-shards 2
